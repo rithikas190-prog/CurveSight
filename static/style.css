@@ -1,0 +1,802 @@
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --card-inset: #f8fafc;
+  --card-border: #e2e8f0;
+  --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --accent-soft: #fff7ed;
+  --accent-border: #fed7aa;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --purple: #7c3aed;
+  --amber: #d97706;
+  --nokia-lcd-bg: #84cc16;
+  --nokia-lcd-fg: #14532d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   SCREEN 1: LOGIN GATE + LIVE 3D BIKE ROAD ANIMATION ONLY
+   ========================================================= */
+.login-screen {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 48%, #ffedd5 100%);
+  overflow: hidden;
+}
+
+.bike-bg-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 420px;
+}
+
+.road-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.35), transparent);
+}
+
+.road-plane {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  top: 46%;
+  bottom: -20%;
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 35%, #f8fafc 100%);
+  transform: rotateX(58deg);
+  transform-origin: top center;
+  border-top: 2px solid #fed7aa;
+}
+
+.road-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: #f97316;
+  opacity: 0.75;
+}
+
+.road-edge-left {
+  left: 26%;
+}
+
+.road-edge-right {
+  right: 26%;
+}
+
+.road-lanes {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  transform: translateX(-50%);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #f97316 0px,
+    #f97316 34px,
+    #ffffff 34px,
+    #ffffff 74px
+  );
+  background-size: 10px 74px;
+  animation: roadScroll 0.8s linear infinite;
+}
+
+@keyframes roadScroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 74px;
+  }
+}
+
+.bike-cruiser {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  width: 112px;
+  opacity: 0.9;
+  animation: bikeBounce 1.1s ease-in-out infinite alternate;
+}
+
+.bike-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes bikeBounce {
+  from {
+    transform: translateX(-50%) translateY(0px);
+  }
+  to {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+.login-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 26px 22px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+}
+
+.login-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.login-title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  margin: 4px 0 18px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-hint {
+  margin: 14px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* =========================================================
+   SCREEN 2: CLEAN, CALM ORANGE & WHITE DASHBOARD
+   ========================================================= */
+.app-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 16px 14px 40px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.night-hud-badge {
+  display: none;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+  border: 1px solid #f59e0b;
+}
+
+.safe-pass-badge {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn-outline-sm {
+  background: #ffffff;
+  color: var(--muted);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-outline-sm:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 14px;
+  box-shadow: var(--card-shadow);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+/* Live Alert Banner */
+.alert-banner {
+  background: #dc2626;
+  border: 2px solid #fecaca;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);
+}
+
+.alert-banner.damaged-alert {
+  background: #7c3aed;
+  border-color: #ddd6fe;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.22);
+}
+
+.alert-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.alert-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.alert-meta {
+  font-size: 0.9rem;
+  margin-top: 3px;
+  color: #fef2f2;
+}
+
+/* Map */
+#map {
+  width: 100%;
+  height: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  background: #f1f5f9;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-vehicle { background: #16a34a; }
+.dot-bump { background: #dc2626; }
+.dot-curve { background: #f97316; }
+.dot-damaged { background: #7c3aed; }
+.dot-school { background: #d97706; }
+
+/* Stats Cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 560px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-card {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.stat-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.stat-hazard-name {
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+.warn-text {
+  color: var(--danger);
+}
+
+/* Forms & Buttons */
+.search-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .search-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--card-inset);
+  color: var(--text);
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16);
+}
+
+.search-submit-btn {
+  margin-top: 10px;
+}
+
+.status-note {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-primary.active {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--card-border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+.btn-secondary.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+.tag-pill,
+.mode-pill,
+.sensor-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.mode-pill {
+  color: var(--muted);
+  background: var(--card-inset);
+  border-color: var(--card-border);
+}
+
+.mode-pill.running {
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.sensor-pill {
+  color: var(--muted);
+  background: var(--card-inset);
+  border-color: var(--card-border);
+}
+
+.sensor-pill.active {
+  color: #15803d;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+/* Controls Grid */
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+@media (max-width: 580px) {
+  .controls-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.controls-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--card-border);
+  flex-wrap: wrap;
+}
+
+.toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.toggle-label input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Camera AI */
+.camera-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--card-border);
+}
+
+.camera-stage {
+  width: 100%;
+  background: #0f172a;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  min-height: 180px;
+}
+
+#webcam {
+  width: 100%;
+  display: block;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+.camera-status {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Nokia Fallback Panel */
+.nokia-card {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nokia-card.flash-alert {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.22);
+}
+
+.phone-mini-input {
+  background: var(--card-inset);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 5px 9px;
+  font-size: 0.82rem;
+  width: 145px;
+  max-width: 100%;
+}
+
+.nokia-bezel {
+  background: #1e293b;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 10px 12px 12px;
+}
+
+.nokia-brand {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #e2e8f0;
+  margin-bottom: 8px;
+}
+
+.nokia-lcd {
+  background: var(--nokia-lcd-bg);
+  color: var(--nokia-lcd-fg);
+  font-family: "Courier New", Courier, monospace;
+  border-radius: 8px;
+  padding: 12px;
+  border: 2px solid #3f6212;
+}
+
+.nokia-lcd-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-bottom: 1px dashed rgba(20, 83, 45, 0.45);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.nokia-sms-body {
+  font-size: 0.86rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.nokia-ivr-body {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dotted rgba(20, 83, 45, 0.45);
+  font-size: 0.78rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+/* =========================================================
+   NIGHT VISIBILITY MODE (STRICT BLACK + AMBER/ORANGE HUD)
+   ========================================================= */
+body.night-mode {
+  background-color: #000000;
+  color: #fef3c7;
+}
+
+body.night-mode .night-hud-badge {
+  display: inline-block;
+}
+
+body.night-mode .card {
+  background: #09090b;
+  border-color: #27272a;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.15);
+}
+
+body.night-mode .card h2,
+body.night-mode .stat-value,
+body.night-mode .toggle-label {
+  color: #fef3c7;
+}
+
+body.night-mode .brand-subtitle,
+body.night-mode .stat-label,
+body.night-mode .field label,
+body.night-mode .legend,
+body.night-mode .status-note,
+body.night-mode .camera-status {
+  color: #d6d3d1;
+}
+
+body.night-mode .field input,
+body.night-mode .field select,
+body.night-mode .btn-secondary,
+body.night-mode .btn-outline-sm,
+body.night-mode .mode-pill,
+body.night-mode .sensor-pill,
+body.night-mode .phone-mini-input {
+  background: #000000;
+  border-color: #3f3f46;
+  color: #fde68a;
+}
+
+body.night-mode .btn-primary {
+  background: #f59e0b;
+  color: #000000;
+}
+
+body.night-mode .btn-primary.active {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+body.night-mode .btn-secondary.active {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+body.night-mode #distanceVal {
+  font-size: 1.95rem;
+  color: #f59e0b;
+}
+
+body.night-mode #safeSpeedVal {
+  font-size: 1.95rem;
+  color: #ef4444;
+}
+
+body.night-mode #webcam {
+  filter: brightness(1.35) contrast(1.25);
+}

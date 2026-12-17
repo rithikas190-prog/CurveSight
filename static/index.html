@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CurveSight — 100m Predictive Road Safety</title>
+
+  <!-- Leaflet 1.9.4 -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+
+  <!-- TensorFlow.js & Google Teachable Machine Image -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+
+  <link rel="stylesheet" href="/static/style.css?v=2" />
+</head>
+<body>
+  <!-- Screen 1: Phone Number / Login Gate (with 3D Bike Road Animation ONLY here) -->
+  <section id="loginScreen" class="login-screen" aria-label="Rider Check-In">
+    <div class="bike-bg-scene" aria-hidden="true">
+      <div class="road-horizon"></div>
+      <div class="road-plane">
+        <div class="road-edge road-edge-left"></div>
+        <div class="road-lanes"></div>
+        <div class="road-edge road-edge-right"></div>
+      </div>
+      <div class="bike-cruiser">
+        <svg viewBox="0 0 120 80" class="bike-svg" role="presentation">
+          <!-- Rear wheel -->
+          <circle cx="28" cy="58" r="14" fill="none" stroke="#f97316" stroke-width="4" />
+          <circle cx="28" cy="58" r="4" fill="#ea580c" />
+          <!-- Front wheel -->
+          <circle cx="92" cy="58" r="14" fill="none" stroke="#f97316" stroke-width="4" />
+          <circle cx="92" cy="58" r="4" fill="#ea580c" />
+          <!-- Frame & tank -->
+          <path d="M28 58 L52 38 L76 38 L92 58 M52 38 L44 26 M76 38 L82 22 L90 22" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M50 36 Q64 28 74 36 Z" fill="#f97316" />
+          <!-- Rider silhouette -->
+          <circle cx="56" cy="15" r="7" fill="#0f172a" />
+          <path d="M55 22 L64 31 L77 27" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Safety headlight beam -->
+          <polygon points="94,30 118,22 118,38" fill="rgba(249, 115, 22, 0.28)" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="login-card">
+      <div class="login-logo-row">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1 class="login-title">CurveSight</h1>
+      </div>
+      <p class="login-subtitle">100m Predictive Road Safety &mdash; Coimbatore</p>
+
+      <form id="loginForm" class="login-form">
+        <div class="field">
+          <label for="riderPhoneInput">Rider Phone Number (SMS Fallback)</label>
+          <input
+            id="riderPhoneInput"
+            type="tel"
+            placeholder="+91 98765 43210"
+            autocomplete="tel"
+          />
+        </div>
+        <button id="enterAppBtn" type="submit" class="btn btn-primary btn-full">
+          Enter Dashboard &rarr;
+        </button>
+      </form>
+      <p class="login-hint">
+        SMS &amp; Tamil voice fallback activates automatically 100m ahead of road hazards.
+      </p>
+    </div>
+  </section>
+
+  <!-- Screen 2: Clean, Calm Orange & White Dashboard (After Login) -->
+  <div id="appDashboard" class="app-shell hidden">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-title-row">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1>CurveSight</h1>
+          <span id="nightHudBadge" class="night-hud-badge">NIGHT HUD</span>
+        </div>
+        <p class="brand-subtitle">100m Predictive Road Safety &mdash; Coimbatore</p>
+      </div>
+      <div class="header-actions">
+        <span class="safe-pass-badge">
+          Safe Pass: <strong id="safePassCount">0</strong>
+        </span>
+        <button id="changeNumberBtn" type="button" class="btn-outline-sm">
+          Change Number
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Alert Banner -->
+    <section id="alertBanner" class="alert-banner hidden" role="alert" aria-live="assertive">
+      <div class="alert-badge" id="alertBannerTag">100M HAZARD ALERT</div>
+      <div class="alert-title" id="alertBannerTitle"></div>
+      <div class="alert-meta" id="alertBannerMeta"></div>
+    </section>
+
+    <!-- Map Panel -->
+    <section class="card map-card">
+      <div class="card-header-row">
+        <h2>Coimbatore Corridor Map</h2>
+        <div class="legend">
+          <span class="legend-item"><i class="dot dot-vehicle"></i>You</span>
+          <span class="legend-item"><i class="dot dot-bump"></i>Speed Breaker</span>
+          <span class="legend-item"><i class="dot dot-curve"></i>Sharp Curve</span>
+          <span class="legend-item"><i class="dot dot-damaged"></i>Damaged Road</span>
+          <span class="legend-item"><i class="dot dot-school"></i>School Zone</span>
+        </div>
+      </div>
+      <div id="map"></div>
+    </section>
+
+    <!-- Stats Cards -->
+    <section class="stats-grid" aria-label="Live hazard telemetry">
+      <div class="card stat-card">
+        <span class="stat-label">Next Hazard</span>
+        <span id="nextHazardVal" class="stat-value stat-hazard-name">--</span>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Distance (m)</span>
+        <span id="distanceVal" class="stat-value accent-text">--</span>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Safe Speed (km/h)</span>
+        <span id="safeSpeedVal" class="stat-value warn-text">--</span>
+      </div>
+    </section>
+
+    <!-- Search Any Coimbatore Route Card -->
+    <section class="card search-card">
+      <div class="card-header-row">
+        <h2>Search Any Coimbatore Route</h2>
+        <span class="tag-pill">Nominatim + OSRM</span>
+      </div>
+      <div class="search-grid">
+        <div class="field">
+          <label for="fromInput">From</label>
+          <input
+            id="fromInput"
+            type="text"
+            list="cbeAreas"
+            value="Sri Ramakrishna Institute of Technology, Coimbatore"
+            placeholder="e.g., Sri Ramakrishna Institute of Technology, Coimbatore"
+          />
+        </div>
+        <div class="field">
+          <label for="toInput">To</label>
+          <input
+            id="toInput"
+            type="text"
+            list="cbeAreas"
+            value="Gandhipuram, Coimbatore"
+            placeholder="e.g., Gandhipuram, Coimbatore"
+          />
+        </div>
+      </div>
+      <datalist id="cbeAreas">
+        <option value="Sri Ramakrishna Institute of Technology, Coimbatore"></option>
+        <option value="Gandhipuram, Coimbatore"></option>
+        <option value="Perur, Coimbatore"></option>
+        <option value="Town Hall, Coimbatore"></option>
+        <option value="Ukkadam, Coimbatore"></option>
+        <option value="RS Puram, Coimbatore"></option>
+        <option value="Peelamedu, Coimbatore"></option>
+        <option value="Singanallur, Coimbatore"></option>
+        <option value="Saravanampatti, Coimbatore"></option>
+        <option value="Thudiyalur, Coimbatore"></option>
+        <option value="Saibaba Colony, Coimbatore"></option>
+        <option value="Vadavalli, Coimbatore"></option>
+        <option value="Marudamalai, Coimbatore"></option>
+        <option value="Kuniyamuthur, Coimbatore"></option>
+        <option value="Podanur, Coimbatore"></option>
+        <option value="Ramanathapuram, Coimbatore"></option>
+        <option value="Race Course, Coimbatore"></option>
+        <option value="Avinashi Road, Coimbatore"></option>
+        <option value="Hope College, Coimbatore"></option>
+        <option value="Coimbatore International Airport"></option>
+        <option value="Coimbatore Junction Railway Station"></option>
+        <option value="Sulur, Coimbatore"></option>
+        <option value="Eachanari, Coimbatore"></option>
+        <option value="Sundarapuram, Coimbatore"></option>
+        <option value="Madukkarai, Coimbatore"></option>
+        <option value="Kurichi, Coimbatore"></option>
+        <option value="Perur Chettipalayam, Coimbatore"></option>
+        <option value="Ganapathy, Coimbatore"></option>
+        <option value="Kavundampalayam, Coimbatore"></option>
+        <option value="Koundampalayam, Coimbatore"></option>
+        <option value="Kalapatti, Coimbatore"></option>
+        <option value="Vellalore, Coimbatore"></option>
+        <option value="Kovaipudur, Coimbatore"></option>
+        <option value="Narasimhanaickenpalayam, Coimbatore"></option>
+      </datalist>
+      <button id="searchRouteBtn" type="button" class="btn btn-primary btn-full search-submit-btn">
+        Load Road Path &amp; Hazards
+      </button>
+      <p id="searchStatus" class="status-note hidden"></p>
+    </section>
+
+    <!-- Controls Card -->
+    <section class="card controls-card">
+      <div class="card-header-row">
+        <h2>Co-Pilot Controls</h2>
+        <span id="driveModeStatus" class="mode-pill">Ready</span>
+      </div>
+
+      <div class="field">
+        <label for="routeSelect">Active Route</label>
+        <select id="routeSelect"></select>
+      </div>
+
+      <div class="controls-grid">
+        <button id="demoBtn" type="button" class="btn btn-primary">
+          Start Demo Drive
+        </button>
+        <button id="gpsBtn" type="button" class="btn btn-secondary">
+          Live GPS: OFF
+        </button>
+        <button id="bumpDetectBtn" type="button" class="btn btn-secondary">
+          Auto Bump Detect: OFF
+        </button>
+        <button id="nightModeBtn" type="button" class="btn btn-secondary">
+          Night Visibility Mode: OFF
+        </button>
+        <button id="loadCsvBtn" type="button" class="btn btn-secondary">
+          Load CSV Dataset
+        </button>
+        <button id="cameraBtn" type="button" class="btn btn-secondary">
+          Enable Camera AI
+        </button>
+      </div>
+
+      <div class="controls-meta-row">
+        <label class="toggle-label" for="indoorToggle">
+          <input type="checkbox" id="indoorToggle" />
+          <span>Indoor Sensitivity (20m)</span>
+        </label>
+        <span id="bumpSensorReadout" class="sensor-pill">Bump Sensor: 9.8 m/s&sup2;</span>
+        <span id="gpsStatusPill" class="sensor-pill">GPS Idle</span>
+      </div>
+
+      <!-- Camera AI Preview -->
+      <div id="cameraPanel" class="camera-panel hidden">
+        <div class="camera-stage">
+          <video id="webcam" autoplay playsinline muted></video>
+        </div>
+        <p id="cameraStatus" class="camera-status">Camera AI ready.</p>
+      </div>
+    </section>
+
+    <!-- Button Phone Fallback Panel -->
+    <section id="nokiaCard" class="card nokia-card">
+      <div class="card-header-row">
+        <h2>Button Phone (Feature Phone) Fallback</h2>
+        <input
+          id="driverPhoneInput"
+          class="phone-mini-input"
+          type="tel"
+          value="+91 98765 43210"
+          aria-label="Feature phone number"
+        />
+      </div>
+      <div class="nokia-bezel">
+        <div class="nokia-brand">NOKIA &bull; CRVSGT 2G</div>
+        <div class="nokia-lcd">
+          <div class="nokia-lcd-header">
+            <span>SMS ALERT (100m)</span>
+            <span>&#9612;&#9612;&#9612;&#9612; 2G</span>
+          </div>
+          <div id="nokiaSmsBody" class="nokia-sms-body">
+            Standby: Waiting for 100m predictive hazard alert...
+          </div>
+          <div id="nokiaIvrBody" class="nokia-ivr-body"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>

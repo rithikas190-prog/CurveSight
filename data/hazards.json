@@ -1,0 +1,734 @@
+{
+  "routes": [
+    {
+      "id": "srit_gandhipuram",
+      "name": "SRIT → Gandhipuram",
+      "description": "Pachapalayam rural connector through Perur and Ukkadam to Gandhipuram Central.",
+      "waypoints": [
+        [10.9416, 76.8996],
+        [10.9555, 76.9125],
+        [10.9742, 76.9163],
+        [10.9905, 76.9602],
+        [11.0168, 76.9674]
+      ]
+    },
+    {
+      "id": "perur_townhall",
+      "name": "Perur → Town Hall",
+      "description": "Perur Main Road stretch past Telungupalayam and Selvapuram into Town Hall.",
+      "waypoints": [
+        [10.9742, 76.9163],
+        [10.9815, 76.9310],
+        [10.9862, 76.9420],
+        [10.9905, 76.9555],
+        [10.9968, 76.9614]
+      ]
+    },
+    {
+      "id": "gandhipuram_avinashi",
+      "name": "Gandhipuram → Avinashi Road",
+      "description": "High-speed arterial corridor via Lakshmi Mills, Peelamedu, and Hopes College.",
+      "waypoints": [
+        [11.0168, 76.9674],
+        [11.0115, 76.9850],
+        [11.0225, 77.0040],
+        [11.0285, 77.0185],
+        [11.0365, 77.0360]
+      ]
+    },
+    {
+      "id": "ukkadam_peelamedu",
+      "name": "Ukkadam → Peelamedu (via Sungam & Ramanathapuram)",
+      "description": "Busy east-west urban connector past Sungam bypass and Ramanathapuram junction.",
+      "waypoints": [
+        [10.9905, 76.9602],
+        [10.9958, 76.9718],
+        [11.0010, 76.9850],
+        [11.0115, 76.9960],
+        [11.0225, 77.0040]
+      ]
+    },
+    {
+      "id": "rspuram_thudiyalur",
+      "name": "RS Puram → Saibaba Colony → Thudiyalur",
+      "description": "Northbound corridor along Mettupalayam Road through Saibaba Colony and Kavundampalayam.",
+      "waypoints": [
+        [11.0075, 76.9495],
+        [11.0225, 76.9465],
+        [11.0410, 76.9450],
+        [11.0620, 76.9435],
+        [11.0805, 76.9415]
+      ]
+    },
+    {
+      "id": "gandhipuram_saravanampatti",
+      "name": "Gandhipuram → Saravanampatti (Sathy Road)",
+      "description": "Sathyamangalam Highway tech corridor through Ganapathy and Prozone.",
+      "waypoints": [
+        [11.0168, 76.9674],
+        [11.0365, 76.9755],
+        [11.0535, 76.9830],
+        [11.0670, 76.9905],
+        [11.0795, 76.9985]
+      ]
+    },
+    {
+      "id": "singanallur_sulur",
+      "name": "Singanallur → Sulur (Trichy Road)",
+      "description": "NH-81 Trichy Road highway stretch via Ondipudur, Irugur, and Sulur.",
+      "waypoints": [
+        [11.0015, 77.0285],
+        [11.0075, 77.0530],
+        [11.0140, 77.0785],
+        [11.0205, 77.1045],
+        [11.0265, 77.1265]
+      ]
+    },
+    {
+      "id": "vadavalli_marudamalai",
+      "name": "Vadavalli → Marudamalai Temple (Ghat Curves)",
+      "description": "Foothill approach with steep hairpin ghat bends, speed breakers, and temple traffic.",
+      "waypoints": [
+        [11.0235, 76.9015],
+        [11.0310, 76.8855],
+        [11.0385, 76.8710],
+        [11.0435, 76.8605],
+        [11.0462, 76.8520]
+      ]
+    },
+    {
+      "id": "townhall_madukkarai",
+      "name": "Town Hall → Kuniyamuthur → Madukkarai (Palakkad Road)",
+      "description": "NH-544 Palakkad Highway corridor past Kuniyamuthur lake and Madukkarai.",
+      "waypoints": [
+        [10.9968, 76.9614],
+        [10.9795, 76.9570],
+        [10.9610, 76.9540],
+        [10.9315, 76.9505],
+        [10.9035, 76.9475]
+      ]
+    },
+    {
+      "id": "station_airport",
+      "name": "Coimbatore Railway Station → Hope College → Airport",
+      "description": "Station Road to Avinashi Road corridor leading to Coimbatore International Airport.",
+      "waypoints": [
+        [10.9972, 76.9668],
+        [11.0075, 76.9810],
+        [11.0185, 77.0010],
+        [11.0285, 77.0185],
+        [11.0300, 77.0434]
+      ]
+    },
+    {
+      "id": "ukkadam_chettipalayam",
+      "name": "Ukkadam → Podanur → Chettipalayam",
+      "description": "South-east rural link road via Podanur railway crossing to Chettipalayam.",
+      "waypoints": [
+        [10.9905, 76.9602],
+        [10.9735, 76.9735],
+        [10.9585, 76.9865],
+        [10.9410, 77.0015],
+        [10.9225, 77.0165]
+      ]
+    },
+    {
+      "id": "thudiyalur_nn_palayam",
+      "name": "Thudiyalur → Mettupalayam Road → Narasimhanaickenpalayam",
+      "description": "NH-181 Mettupalayam Highway northern stretch with school crossings and rumble humps.",
+      "waypoints": [
+        [11.0805, 76.9415],
+        [11.0965, 76.9400],
+        [11.1140, 76.9385],
+        [11.1325, 76.9370],
+        [11.1485, 76.9355]
+      ]
+    },
+    {
+      "id": "eachanari_pollachi",
+      "name": "Eachanari → Sundarapuram → Pollachi Road",
+      "description": "Pollachi Highway (NH-83) corridor connecting Eachanari, Sundarapuram, and southern bypass.",
+      "waypoints": [
+        [10.9255, 76.9795],
+        [10.9410, 76.9755],
+        [10.9565, 76.9720],
+        [10.9380, 76.9820],
+        [10.9080, 76.9890]
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "haz_sg_1",
+      "route_id": "srit_gandhipuram",
+      "type": "speed_breaker",
+      "name": "SRIT Approach Speed Breaker",
+      "lat": 10.9485,
+      "lng": 76.9060,
+      "safe_speed_kmh": 25,
+      "alert_ta": "Munnadi vegathadai ulladhu. Vegathai 25 kuraikkavum.",
+      "alert_en": "SRIT Approach Speed Breaker ahead. Slow down to 25 km/h."
+    },
+    {
+      "id": "haz_sg_2",
+      "route_id": "srit_gandhipuram",
+      "type": "sharp_curve",
+      "name": "Perur Canal Blind Curve",
+      "lat": 10.9742,
+      "lng": 76.9163,
+      "safe_speed_kmh": 35,
+      "alert_ta": "Munnadi kadumaiyana valaivu ulladhu. Vegathai 35 kuraikkavum.",
+      "alert_en": "Perur Canal Blind Curve ahead. Slow down to 35 km/h."
+    },
+    {
+      "id": "haz_sg_3",
+      "route_id": "srit_gandhipuram",
+      "type": "damaged_road",
+      "name": "Ukkadam Damaged Asphalt Patch",
+      "lat": 10.9905,
+      "lng": 76.9602,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi kuli / pazhudhaan saalai ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Ukkadam Damaged Asphalt Patch ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_sg_4",
+      "route_id": "srit_gandhipuram",
+      "type": "school_zone",
+      "name": "Town Hall Govt School Zone",
+      "lat": 11.0036,
+      "lng": 76.9638,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi palli pagudhi ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Town Hall Govt School Zone ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_pt_1",
+      "route_id": "perur_townhall",
+      "type": "school_zone",
+      "name": "Perur Temple School Crossing",
+      "lat": 10.9778,
+      "lng": 76.9236,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi palli pagudhi ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Perur Temple School Crossing ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_pt_2",
+      "route_id": "perur_townhall",
+      "type": "speed_breaker",
+      "name": "Telungupalayam Unlit Speed Breaker",
+      "lat": 10.9815,
+      "lng": 76.9310,
+      "safe_speed_kmh": 25,
+      "alert_ta": "Munnadi vegathadai ulladhu. Vegathai 25 kuraikkavum.",
+      "alert_en": "Telungupalayam Unlit Speed Breaker ahead. Slow down to 25 km/h."
+    },
+    {
+      "id": "haz_pt_3",
+      "route_id": "perur_townhall",
+      "type": "damaged_road",
+      "name": "Selvapuram Pothole Stretch",
+      "lat": 10.9862,
+      "lng": 76.9420,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi kuli / pazhudhaan saalai ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Selvapuram Pothole Stretch ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_pt_4",
+      "route_id": "perur_townhall",
+      "type": "sharp_curve",
+      "name": "Ukkadam Bypass Sharp Turn",
+      "lat": 10.9905,
+      "lng": 76.9555,
+      "safe_speed_kmh": 35,
+      "alert_ta": "Munnadi kadumaiyana valaivu ulladhu. Vegathai 35 kuraikkavum.",
+      "alert_en": "Ukkadam Bypass Sharp Turn ahead. Slow down to 35 km/h."
+    },
+    {
+      "id": "haz_ga_1",
+      "route_id": "gandhipuram_avinashi",
+      "type": "sharp_curve",
+      "name": "Lakshmi Mills Flyover Curve",
+      "lat": 11.0115,
+      "lng": 76.9850,
+      "safe_speed_kmh": 35,
+      "alert_ta": "Munnadi kadumaiyana valaivu ulladhu. Vegathai 35 kuraikkavum.",
+      "alert_en": "Lakshmi Mills Flyover Curve ahead. Slow down to 35 km/h."
+    },
+    {
+      "id": "haz_ga_2",
+      "route_id": "gandhipuram_avinashi",
+      "type": "school_zone",
+      "name": "Peelamedu College Crossing Zone",
+      "lat": 11.0225,
+      "lng": 77.0040,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi palli pagudhi ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Peelamedu College Crossing Zone ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_ga_3",
+      "route_id": "gandhipuram_avinashi",
+      "type": "damaged_road",
+      "name": "Hopes Junction Uneven Patch",
+      "lat": 11.0285,
+      "lng": 77.0185,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi kuli / pazhudhaan saalai ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Hopes Junction Uneven Patch ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_ga_4",
+      "route_id": "gandhipuram_avinashi",
+      "type": "speed_breaker",
+      "name": "Avinashi Service Road Speed Breaker",
+      "lat": 11.0325,
+      "lng": 77.0272,
+      "safe_speed_kmh": 25,
+      "alert_ta": "Munnadi vegathadai ulladhu. Vegathai 25 kuraikkavum.",
+      "alert_en": "Avinashi Service Road Speed Breaker ahead. Slow down to 25 km/h."
+    },
+    {
+      "id": "haz_up_1",
+      "route_id": "ukkadam_peelamedu",
+      "type": "speed_breaker",
+      "name": "Sungam Lake Road Speed Breaker",
+      "lat": 10.9958,
+      "lng": 76.9718,
+      "safe_speed_kmh": 25,
+      "alert_ta": "Munnadi vegathadai ulladhu. Vegathai 25 kuraikkavum.",
+      "alert_en": "Sungam Lake Road Speed Breaker ahead. Slow down to 25 km/h."
+    },
+    {
+      "id": "haz_up_2",
+      "route_id": "ukkadam_peelamedu",
+      "type": "sharp_curve",
+      "name": "Ramanathapuram Trichy Bend",
+      "lat": 11.0010,
+      "lng": 76.9850,
+      "safe_speed_kmh": 35,
+      "alert_ta": "Munnadi kadumaiyana valaivu ulladhu. Vegathai 35 kuraikkavum.",
+      "alert_en": "Ramanathapuram Trichy Bend ahead. Slow down to 35 km/h."
+    },
+    {
+      "id": "haz_up_3",
+      "route_id": "ukkadam_peelamedu",
+      "type": "damaged_road",
+      "name": "Sowripalayam Damaged Culvert Patch",
+      "lat": 11.0115,
+      "lng": 76.9960,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi kuli / pazhudhaan saalai ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Sowripalayam Damaged Culvert Patch ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_up_4",
+      "route_id": "ukkadam_peelamedu",
+      "type": "school_zone",
+      "name": "Peelamedu PSG School Zone",
+      "lat": 11.0170,
+      "lng": 77.0000,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi palli pagudhi ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Peelamedu PSG School Zone ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_rt_1",
+      "route_id": "rspuram_thudiyalur",
+      "type": "school_zone",
+      "name": "RS Puram Bharathi Park School Zone",
+      "lat": 11.0150,
+      "lng": 76.9480,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi palli pagudhi ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "RS Puram Bharathi Park School Zone ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_rt_2",
+      "route_id": "rspuram_thudiyalur",
+      "type": "speed_breaker",
+      "name": "Saibaba Colony Temple Speed Breaker",
+      "lat": 11.0225,
+      "lng": 76.9465,
+      "safe_speed_kmh": 25,
+      "alert_ta": "Munnadi vegathadai ulladhu. Vegathai 25 kuraikkavum.",
+      "alert_en": "Saibaba Colony Temple Speed Breaker ahead. Slow down to 25 km/h."
+    },
+    {
+      "id": "haz_rt_3",
+      "route_id": "rspuram_thudiyalur",
+      "type": "damaged_road",
+      "name": "Kavundampalayam Flyover Approach Patch",
+      "lat": 11.0410,
+      "lng": 76.9450,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi kuli / pazhudhaan saalai ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Kavundampalayam Flyover Approach Patch ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_rt_4",
+      "route_id": "rspuram_thudiyalur",
+      "type": "sharp_curve",
+      "name": "GN Mills Junction Curve",
+      "lat": 11.0620,
+      "lng": 76.9435,
+      "safe_speed_kmh": 35,
+      "alert_ta": "Munnadi kadumaiyana valaivu ulladhu. Vegathai 35 kuraikkavum.",
+      "alert_en": "GN Mills Junction Curve ahead. Slow down to 35 km/h."
+    },
+    {
+      "id": "haz_gs_1",
+      "route_id": "gandhipuram_saravanampatti",
+      "type": "speed_breaker",
+      "name": "Ganapathy Bus Stop Speed Breaker",
+      "lat": 11.0365,
+      "lng": 76.9755,
+      "safe_speed_kmh": 25,
+      "alert_ta": "Munnadi vegathadai ulladhu. Vegathai 25 kuraikkavum.",
+      "alert_en": "Ganapathy Bus Stop Speed Breaker ahead. Slow down to 25 km/h."
+    },
+    {
+      "id": "haz_gs_2",
+      "route_id": "gandhipuram_saravanampatti",
+      "type": "damaged_road",
+      "name": "Sivanandapuram Pothole Stretch",
+      "lat": 11.0535,
+      "lng": 76.9830,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi kuli / pazhudhaan saalai ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Sivanandapuram Pothole Stretch ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_gs_3",
+      "route_id": "gandhipuram_saravanampatti",
+      "type": "sharp_curve",
+      "name": "Prozone Mall Curve",
+      "lat": 11.0670,
+      "lng": 76.9905,
+      "safe_speed_kmh": 35,
+      "alert_ta": "Munnadi kadumaiyana valaivu ulladhu. Vegathai 35 kuraikkavum.",
+      "alert_en": "Prozone Mall Curve ahead. Slow down to 35 km/h."
+    },
+    {
+      "id": "haz_gs_4",
+      "route_id": "gandhipuram_saravanampatti",
+      "type": "school_zone",
+      "name": "Saravanampatti College Crossing",
+      "lat": 11.0732,
+      "lng": 76.9945,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi palli pagudhi ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Saravanampatti College Crossing ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_ss_1",
+      "route_id": "singanallur_sulur",
+      "type": "speed_breaker",
+      "name": "Ondipudur Flyover Speed Breaker",
+      "lat": 11.0075,
+      "lng": 77.0530,
+      "safe_speed_kmh": 25,
+      "alert_ta": "Munnadi vegathadai ulladhu. Vegathai 25 kuraikkavum.",
+      "alert_en": "Ondipudur Flyover Speed Breaker ahead. Slow down to 25 km/h."
+    },
+    {
+      "id": "haz_ss_2",
+      "route_id": "singanallur_sulur",
+      "type": "sharp_curve",
+      "name": "Chintamanipudur Highway Curve",
+      "lat": 11.0140,
+      "lng": 77.0785,
+      "safe_speed_kmh": 35,
+      "alert_ta": "Munnadi kadumaiyana valaivu ulladhu. Vegathai 35 kuraikkavum.",
+      "alert_en": "Chintamanipudur Highway Curve ahead. Slow down to 35 km/h."
+    },
+    {
+      "id": "haz_ss_3",
+      "route_id": "singanallur_sulur",
+      "type": "damaged_road",
+      "name": "Ranganathapuram Damaged Shoulder",
+      "lat": 11.0205,
+      "lng": 77.1045,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi kuli / pazhudhaan saalai ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Ranganathapuram Damaged Shoulder ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_ss_4",
+      "route_id": "singanallur_sulur",
+      "type": "school_zone",
+      "name": "Sulur Govt Higher Sec School Zone",
+      "lat": 11.0235,
+      "lng": 77.1155,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi palli pagudhi ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Sulur Govt Higher Sec School Zone ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_vm_1",
+      "route_id": "vadavalli_marudamalai",
+      "type": "school_zone",
+      "name": "Bharathiar University Crossing",
+      "lat": 11.0310,
+      "lng": 76.8855,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi palli pagudhi ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Bharathiar University Crossing ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_vm_2",
+      "route_id": "vadavalli_marudamalai",
+      "type": "speed_breaker",
+      "name": "Marudamalai Foothill Checkpost Bump",
+      "lat": 11.0385,
+      "lng": 76.8710,
+      "safe_speed_kmh": 25,
+      "alert_ta": "Munnadi vegathadai ulladhu. Vegathai 25 kuraikkavum.",
+      "alert_en": "Marudamalai Foothill Checkpost Bump ahead. Slow down to 25 km/h."
+    },
+    {
+      "id": "haz_vm_3",
+      "route_id": "vadavalli_marudamalai",
+      "type": "sharp_curve",
+      "name": "Marudamalai Ghat Hairpin Curve #1",
+      "lat": 11.0435,
+      "lng": 76.8605,
+      "safe_speed_kmh": 35,
+      "alert_ta": "Munnadi kadumaiyana valaivu ulladhu. Vegathai 35 kuraikkavum.",
+      "alert_en": "Marudamalai Ghat Hairpin Curve #1 ahead. Slow down to 35 km/h."
+    },
+    {
+      "id": "haz_vm_4",
+      "route_id": "vadavalli_marudamalai",
+      "type": "damaged_road",
+      "name": "Temple Hill Eroded Asphalt Patch",
+      "lat": 11.0448,
+      "lng": 76.8562,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi kuli / pazhudhaan saalai ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Temple Hill Eroded Asphalt Patch ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_tm_1",
+      "route_id": "townhall_madukkarai",
+      "type": "speed_breaker",
+      "name": "Aathupalam Bridge Speed Breaker",
+      "lat": 10.9795,
+      "lng": 76.9570,
+      "safe_speed_kmh": 25,
+      "alert_ta": "Munnadi vegathadai ulladhu. Vegathai 25 kuraikkavum.",
+      "alert_en": "Aathupalam Bridge Speed Breaker ahead. Slow down to 25 km/h."
+    },
+    {
+      "id": "haz_tm_2",
+      "route_id": "townhall_madukkarai",
+      "type": "school_zone",
+      "name": "Kuniyamuthur School Crossing",
+      "lat": 10.9610,
+      "lng": 76.9540,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi palli pagudhi ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Kuniyamuthur School Crossing ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_tm_3",
+      "route_id": "townhall_madukkarai",
+      "type": "damaged_road",
+      "name": "Palakkad Road Heavy Truck Potholes",
+      "lat": 10.9315,
+      "lng": 76.9505,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi kuli / pazhudhaan saalai ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Palakkad Road Heavy Truck Potholes ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_tm_4",
+      "route_id": "townhall_madukkarai",
+      "type": "sharp_curve",
+      "name": "Madukkarai Bypass S-Curve",
+      "lat": 10.9175,
+      "lng": 76.9490,
+      "safe_speed_kmh": 35,
+      "alert_ta": "Munnadi kadumaiyana valaivu ulladhu. Vegathai 35 kuraikkavum.",
+      "alert_en": "Madukkarai Bypass S-Curve ahead. Slow down to 35 km/h."
+    },
+    {
+      "id": "haz_sa_1",
+      "route_id": "station_airport",
+      "type": "sharp_curve",
+      "name": "Race Course Collectorate Curve",
+      "lat": 11.0075,
+      "lng": 76.9810,
+      "safe_speed_kmh": 35,
+      "alert_ta": "Munnadi kadumaiyana valaivu ulladhu. Vegathai 35 kuraikkavum.",
+      "alert_en": "Race Course Collectorate Curve ahead. Slow down to 35 km/h."
+    },
+    {
+      "id": "haz_sa_2",
+      "route_id": "station_airport",
+      "type": "school_zone",
+      "name": "Nava India College Crossing",
+      "lat": 11.0185,
+      "lng": 77.0010,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi palli pagudhi ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Nava India College Crossing ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_sa_3",
+      "route_id": "station_airport",
+      "type": "damaged_road",
+      "name": "Hope College Metro Work Patch",
+      "lat": 11.0285,
+      "lng": 77.0185,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi kuli / pazhudhaan saalai ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Hope College Metro Work Patch ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_sa_4",
+      "route_id": "station_airport",
+      "type": "speed_breaker",
+      "name": "Airport Approach Terminal Speed Breaker",
+      "lat": 11.0292,
+      "lng": 77.0310,
+      "safe_speed_kmh": 25,
+      "alert_ta": "Munnadi vegathadai ulladhu. Vegathai 25 kuraikkavum.",
+      "alert_en": "Airport Approach Terminal Speed Breaker ahead. Slow down to 25 km/h."
+    },
+    {
+      "id": "haz_uc_1",
+      "route_id": "ukkadam_chettipalayam",
+      "type": "speed_breaker",
+      "name": "Podanur Railway Gate Speed Breaker",
+      "lat": 10.9735,
+      "lng": 76.9735,
+      "safe_speed_kmh": 25,
+      "alert_ta": "Munnadi vegathadai ulladhu. Vegathai 25 kuraikkavum.",
+      "alert_en": "Podanur Railway Gate Speed Breaker ahead. Slow down to 25 km/h."
+    },
+    {
+      "id": "haz_uc_2",
+      "route_id": "ukkadam_chettipalayam",
+      "type": "damaged_road",
+      "name": "Vellalore Canal Rough Patch",
+      "lat": 10.9585,
+      "lng": 76.9865,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi kuli / pazhudhaan saalai ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Vellalore Canal Rough Patch ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_uc_3",
+      "route_id": "ukkadam_chettipalayam",
+      "type": "sharp_curve",
+      "name": "Chettipalayam Blind Bend",
+      "lat": 10.9410,
+      "lng": 77.0015,
+      "safe_speed_kmh": 35,
+      "alert_ta": "Munnadi kadumaiyana valaivu ulladhu. Vegathai 35 kuraikkavum.",
+      "alert_en": "Chettipalayam Blind Bend ahead. Slow down to 35 km/h."
+    },
+    {
+      "id": "haz_uc_4",
+      "route_id": "ukkadam_chettipalayam",
+      "type": "school_zone",
+      "name": "Chettipalayam Panchayat School Zone",
+      "lat": 10.9318,
+      "lng": 77.0090,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi palli pagudhi ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Chettipalayam Panchayat School Zone ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_tn_1",
+      "route_id": "thudiyalur_nn_palayam",
+      "type": "speed_breaker",
+      "name": "NGGO Colony Entrance Rumble Strip",
+      "lat": 11.0965,
+      "lng": 76.9400,
+      "safe_speed_kmh": 25,
+      "alert_ta": "Munnadi vegathadai ulladhu. Vegathai 25 kuraikkavum.",
+      "alert_en": "NGGO Colony Entrance Rumble Strip ahead. Slow down to 25 km/h."
+    },
+    {
+      "id": "haz_tn_2",
+      "route_id": "thudiyalur_nn_palayam",
+      "type": "school_zone",
+      "name": "Vattamalaipalayam College Crossing",
+      "lat": 11.1140,
+      "lng": 76.9385,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi palli pagudhi ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Vattamalaipalayam College Crossing ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_tn_3",
+      "route_id": "thudiyalur_nn_palayam",
+      "type": "sharp_curve",
+      "name": "Narasimhanaickenpalayam Highway Curve",
+      "lat": 11.1325,
+      "lng": 76.9370,
+      "safe_speed_kmh": 35,
+      "alert_ta": "Munnadi kadumaiyana valaivu ulladhu. Vegathai 35 kuraikkavum.",
+      "alert_en": "Narasimhanaickenpalayam Highway Curve ahead. Slow down to 35 km/h."
+    },
+    {
+      "id": "haz_tn_4",
+      "route_id": "thudiyalur_nn_palayam",
+      "type": "damaged_road",
+      "name": "Mettupalayam Road Edge Erosion",
+      "lat": 11.1405,
+      "lng": 76.9362,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi kuli / pazhudhaan saalai ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Mettupalayam Road Edge Erosion ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_ep_1",
+      "route_id": "eachanari_pollachi",
+      "type": "speed_breaker",
+      "name": "Eachanari Temple Speed Breaker",
+      "lat": 10.9410,
+      "lng": 76.9755,
+      "safe_speed_kmh": 25,
+      "alert_ta": "Munnadi vegathadai ulladhu. Vegathai 25 kuraikkavum.",
+      "alert_en": "Eachanari Temple Speed Breaker ahead. Slow down to 25 km/h."
+    },
+    {
+      "id": "haz_ep_2",
+      "route_id": "eachanari_pollachi",
+      "type": "school_zone",
+      "name": "Sundarapuram High School Zone",
+      "lat": 10.9565,
+      "lng": 76.9720,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi palli pagudhi ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Sundarapuram High School Zone ahead. Slow down to 20 km/h."
+    },
+    {
+      "id": "haz_ep_3",
+      "route_id": "eachanari_pollachi",
+      "type": "sharp_curve",
+      "name": "Kurichi Bypass Merging Curve",
+      "lat": 10.9380,
+      "lng": 76.9820,
+      "safe_speed_kmh": 35,
+      "alert_ta": "Munnadi kadumaiyana valaivu ulladhu. Vegathai 35 kuraikkavum.",
+      "alert_en": "Kurichi Bypass Merging Curve ahead. Slow down to 35 km/h."
+    },
+    {
+      "id": "haz_ep_4",
+      "route_id": "eachanari_pollachi",
+      "type": "damaged_road",
+      "name": "Pollachi Road Uneven Highway Patch",
+      "lat": 10.9080,
+      "lng": 76.9890,
+      "safe_speed_kmh": 20,
+      "alert_ta": "Munnadi kuli / pazhudhaan saalai ulladhu. Vegathai 20 kuraikkavum.",
+      "alert_en": "Pollachi Road Uneven Highway Patch ahead. Slow down to 20 km/h."
+    }
+  ]
+}
